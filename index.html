@@ -48,8 +48,9 @@ function srcs(r){return r.src.map(function(k){var s=D.sources[k];return s?'<a hr
 function init(){
  $('hd').textContent='آخر تحديث للبيانات: '+D.date+' (نسخة '+D.version+')';
  var cs=cities(),h=cs.map(function(c){return'<option>'+esc(c)+'</option>'}).join('');
+ var pa=$('fa').value,pb=$('fb').value,pc=$('cc').value;
  $('fa').innerHTML=h;$('fb').innerHTML=h;$('cc').innerHTML=h;
- if(!init.d){$('fa').value=localStorage.getItem('safar_a')||'الخرطوم';$('fb').value=localStorage.getItem('safar_b')||'عطبرة';init.d=1}
+ $('fa').value=pa||localStorage.getItem('safar_a')||'الخرطوم';$('fb').value=pb||localStorage.getItem('safar_b')||'عطبرة';if(pc)$('cc').value=pc;
  show();cityList();stations();info();
 }
 function show(){
