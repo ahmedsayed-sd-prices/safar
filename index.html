@@ -16,7 +16,7 @@ select{width:100%;min-height:48px;font:inherit;border:1px solid #d8c9b8;border-r
 .sw{display:block;margin:8px auto 0;min-height:44px;padding:0 18px;border:1px solid var(--c);border-radius:22px;background:#fff;color:var(--c);font:inherit}
 .big{font-size:34px;font-weight:800;color:var(--c);margin:4px 0}.big small{font-size:15px;font-weight:400}
 .tag{display:inline-block;background:#fff3d6;border-radius:8px;padding:2px 8px;font-size:12px;margin-inline-end:6px}
-.tag.est{background:#fde0d4}.tag.ok{background:#dcf0dc}
+.tag.est{background:#fde0d4}.tag.sell{background:#dce9f7}.tag.ok{background:#dcf0dc}
 .sm{font-size:13px;color:var(--m)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid #eee;min-height:48px;cursor:pointer}.row:last-child{border:0}
 .row b{color:var(--c);white-space:nowrap}
@@ -61,9 +61,9 @@ function show(){
  if(a==b){$('res').innerHTML='<div class="card sm">اختر مدينتين مختلفتين.</div>';return}
  var f=find(a,b);
  if(f){var r=f.r;
-  o+='<div class="card"><div class="sm">'+esc(a)+' ← '+esc(b)+'</div><div class="big">'+(r.est?'≈ ':'')+fmt(r.fare)+' <small>'+esc(D.cur)+'</small></div>';
-  o+=r.est?'<span class="tag est">تقدير</span>':'<span class="tag ok">تعرفة معلنة</span>';
-  o+='<span class="tag">بتاريخ '+esc(r.date)+'</span>';
+  o+='<div class="card"><div class="sm">'+esc(a)+' ← '+esc(b)+'</div><div class="big">'+fmt(r.fare)+' <small>'+esc(D.cur)+'</small></div>';
+  o+=r.est?'<span class="tag sell">سعر بيع معروض</span>':'<span class="tag ok">تعرفة معلنة</span>';
+  o+=r.est?'<span class="tag">رحلات بتاريخ '+esc(r.date)+'</span>':'<span class="tag">بتاريخ '+esc(r.date)+'</span>';
   if(f.rev)o+='<span class="tag est">اتجاه عكسي مفترض</span>';
   if(r.listed)o+='<p class="sm">السعر المعلن قبل الزيادة: '+fmt(r.listed)+' جنيه</p>';
   if(r.km)o+='<p class="sm">المسافة: '+fmt(r.km)+' كم'+(r.via?'، عن طريق: '+esc(r.via):'')+'</p>';
@@ -79,7 +79,7 @@ function show(){
 function cityList(){var c=$('cc').value,l=[];
  D.routes.forEach(function(r){if(r.a==c)l.push([r.b,r]);else if(r.b==c)l.push([r.a,r,1])});
  l.sort(function(x,y){return x[1].fare-y[1].fare});
- $('cl').innerHTML='<h2>من/إلى '+esc(c)+'</h2>'+l.map(function(z){return'<div class="row" data-a="'+esc(c)+'" data-b="'+esc(z[0])+'"><span>'+esc(z[0])+(z[1].est?' <span class="tag est">تقدير</span>':'')+(z[2]?' <span class="tag">عكسي</span>':'')+'</span><b>'+(z[1].est?'≈ ':'')+fmt(z[1].fare)+'</b></div>'}).join('')}
+ $('cl').innerHTML='<h2>من/إلى '+esc(c)+'</h2>'+l.map(function(z){return'<div class="row" data-a="'+esc(c)+'" data-b="'+esc(z[0])+'"><span>'+esc(z[0])+(z[1].est?' <span class="tag sell">سعر بيع معروض</span>':'')+(z[2]?' <span class="tag">عكسي</span>':'')+'</span><b>'+fmt(z[1].fare)+'</b></div>'}).join('')}
 function stations(){var o='<div class="card sm">أماكن المواقف اتغيرت كتير في 2026. المعلومات دي من أخبار بتواريخها، وما مؤكد إنها لسه سارية. اتأكد في المكان.</div>';
  D.stations.forEach(function(s){var sc=D.sources[s.src];o+='<div class="card"><h2>'+esc(s.name)+'</h2><span class="tag">'+esc(s.city)+'</span><span class="tag">خبر بتاريخ '+esc(s.date)+'</span><p>'+esc(s.txt)+'</p>'+(sc?'<p class="sm"><a href="'+esc(sc.u)+'" target="_blank" rel="noopener">'+esc(sc.t)+'</a></p>':'')+'</div>'});
  $('s').innerHTML=o}
